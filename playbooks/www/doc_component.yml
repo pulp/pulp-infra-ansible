@@ -3,7 +3,7 @@
 - name: "Create doc builder's user"
   user:
     name: "{{ doc_user }}"
-    shell: "/usr/bin/rssh"
+    shell: "/usr/bin/bash"
     groups:
       - "rsshusers"
     comment: "Doc Builder User for {{ component.key }}"
@@ -15,16 +15,6 @@
     owner: "{{ doc_user }}"
     group: "{{ doc_user }}"
     mode: "0755"
-
-- name: "Add RSSH config for doc builder's user"
-  lineinfile:
-    path: "/etc/rssh.conf"
-    state: "present"
-    regexp: '^user\s+=\s+{{ doc_user }}'
-    line: "user = {{ doc_user }}:011:10000:"
-    owner: root
-    group: root
-    mode: "0644"
 
 # rsync is already installed for the web builder sync
 - name: "Install doc builder's SSH key"

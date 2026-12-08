@@ -102,11 +102,6 @@
         ssh_key: ""
 
   tasks:
-    - name: "Install RSSH"
-      package:
-        name: rssh
-        state: installed
-
     - name: "Create vhost for {{ doc_vhost }}"
       include_role:
         name: httpd
